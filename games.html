@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Experience Lab Games: timed bug-squashing rounds and code-block ordering puzzles filtered by your unlocked Python topics."
+  />
+  <title>Coding Games — Experience Lab</title>
+  <link rel="icon" type="image/png" href="assets/Logo/ExperienceLab.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/games.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('experiencelab-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+        if (localStorage.getItem('experiencelab-sidebar-collapsed') === 'true') {
+          document.documentElement.classList.add('sidebar-collapsed-init');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" aria-label="App Sidebar Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="Experience Lab Home">
+          <span class="brand-wordmark-wrap">
+            <img src="assets/Logo/ExperienceLab.png" alt="Experience Lab" class="brand-logo-img" />
+          </span>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+        </button>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-group-label">Overview</span>
+          <a href="dashboard.html" class="sidebar-link" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></svg><span class="nav-label">Dashboard</span></a>
+          <a href="experience-hub.html" class="sidebar-link" title="Experience Hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg><span class="nav-label">Experience Hub</span></a>
+          <a href="activity-workspace.html" class="sidebar-link" title="Lab Bench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg><span class="nav-label">Lab Bench</span></a>
+          <a href="progress.html" class="sidebar-link" title="Portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" /></svg><span class="nav-label">Portfolio</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">Experience Modes</span>
+          <a href="projects.html" class="sidebar-link" title="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" /></svg><span class="nav-label">Projects</span></a>
+          <a href="simulations.html" class="sidebar-link" title="Simulations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg><span class="nav-label">Simulations</span></a>
+          <a href="tasks.html" class="sidebar-link" title="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" /></svg><span class="nav-label">Tasks</span></a>
+          <a href="quizzes.html" class="sidebar-link" title="Quizzes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg><span class="nav-label">Quizzes</span></a>
+          <a href="games.html" class="sidebar-link is-active" title="Games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" /></svg><span class="nav-label">Games</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">Setup</span>
+          <a href="skill-input.html" class="sidebar-link" title="Update Topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg><span class="nav-label">Update Topics</span></a>
+          <a href="settings.html" class="sidebar-link" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" /></svg><span class="nav-label">Settings</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="app-main-wrap">
+      <header class="app-header">
+        <div class="header-inner">
+          <a href="index.html" class="brand mobile-brand" aria-label="Experience Lab Home">
+            <span class="brand-wordmark-wrap">
+              <img src="assets/Logo/ExperienceLab.png" alt="Experience Lab" class="brand-logo-img" />
+            </span>
+          </a>
+          <span class="topbar-page-title">Games</span>
+          <div class="header-actions">
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+            </button>
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="app-sidebar">
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+  <main class="workspace-main">
+    <div class="container games-container">
+      <section class="workspace-header">
+        <p class="page-context" style="margin:0 0 6px;font-size:0.88rem;font-weight:600;color:var(--text-muted);">
+          Python · <span id="track-badge">Backend Development</span>
+        </p>
+        <h1>Interactive Coding Games</h1>
+        <p>
+          Keep repetition fun with timed bug-squashing sprints and code-ordering puzzles calibrated
+          to your unlocked Python concepts.
+        </p>
+      </section>
+
+      <div class="games-grid">
+        <!-- Game 1: Timed Bug-Squash Sprint -->
+        <section class="game-card" aria-labelledby="bug-game-title">
+          <div class="game-head">
+            <div>
+              <span class="game-tag">Timed Sprint</span>
+              <h2 id="bug-game-title">Bug-Squash Round</h2>
+            </div>
+            <div class="game-stats">
+              <span class="stat-pill" id="bug-timer">30s</span>
+              <span class="stat-pill" id="bug-score">Score: 0</span>
+            </div>
+          </div>
+
+          <p class="game-prompt" id="bug-prompt">
+            Click Start Sprint, then tap the exact line of Python that contains the bug.
+          </p>
+
+          <div class="bug-lines" id="bug-lines"></div>
+
+          <div class="game-feedback" id="bug-feedback" hidden></div>
+
+          <div class="game-actions">
+            <button type="button" class="btn btn-primary" id="start-bug-btn">Start Sprint</button>
+          </div>
+        </section>
+
+        <!-- Game 2: Code-Block Ordering Puzzle -->
+        <section class="game-card" aria-labelledby="order-game-title">
+          <div class="game-head">
+            <div>
+              <span class="game-tag">Logic Puzzle</span>
+              <h2 id="order-game-title">Code-Block Ordering</h2>
+            </div>
+            <span class="stat-pill" id="order-status">Puzzle 1</span>
+          </div>
+
+          <p class="game-prompt" id="order-prompt">
+            Reorder these Python lines from top to bottom so the username sanitizer works cleanly.
+          </p>
+
+          <div class="order-list" id="order-list"></div>
+
+          <div class="game-feedback" id="order-feedback" hidden></div>
+
+          <div class="game-actions">
+            <button type="button" class="btn btn-outline" id="shuffle-order-btn">Shuffle</button>
+            <button type="button" class="btn btn-primary" id="check-order-btn">Check Order</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+    </div>
+  </div>
+  <script src="js/sidebar.js"></script>
+  <script src="js/games.js"></script>
+</body>
+</html>

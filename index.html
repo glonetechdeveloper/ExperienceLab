@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Experience Lab helps beginners bridge the gap between learning coding syntax and gaining real-world practical experience across skills like Python, JavaScript, SQL, and more."
+  />
+  <title>Experience Lab — Stop Watching Tutorials. Build Real Experience.</title>
+  <link rel="icon" type="image/png" href="assets/Logo/ExperienceLab.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+  <script>
+    // Default to light mode; only apply dark if user explicitly saved it
+    (function () {
+      try {
+        var saved = localStorage.getItem('experiencelab-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Sticky Navbar -->
+  <header class="navbar" id="top">
+    <div class="container navbar-inner">
+      <a href="#top" class="brand" aria-label="Experience Lab Home">
+        <span class="brand-wordmark-wrap">
+          <img
+            src="assets/Logo/ExperienceLab.png"
+            alt="Experience Lab"
+            class="brand-logo-img"
+          />
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#experience-modes" class="nav-link">Experience Modes</a>
+        <a href="#tracks" class="nav-link">Tracks</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+
+        <a href="login.html" class="btn btn-ghost nav-login">Log In</a>
+        <a href="signup.html" class="btn btn-primary nav-cta">Get Started</a>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-sidebar"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Left-Opening Mobile Sidebar & Backdrop -->
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+  <aside
+    class="mobile-sidebar"
+    id="mobile-sidebar"
+    aria-label="Mobile Navigation"
+    aria-hidden="true"
+  >
+    <div class="sidebar-header">
+      <a href="#top" class="brand sidebar-brand" aria-label="Experience Lab Home">
+        <span class="brand-wordmark-wrap">
+          <img
+            src="assets/Logo/ExperienceLab.png"
+            alt="Experience Lab"
+            class="brand-logo-img"
+          />
+        </span>
+      </a>
+      <button
+        type="button"
+        class="sidebar-close-btn"
+        id="sidebar-close-btn"
+        aria-label="Close navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#how-it-works" class="sidebar-link">How It Works</a>
+      <a href="#experience-modes" class="sidebar-link">Experience Modes</a>
+      <a href="#tracks" class="sidebar-link">Tracks &amp; Demo</a>
+    </nav>
+
+    <div class="sidebar-actions">
+      <a href="login.html" class="btn btn-outline">Log In</a>
+      <a href="signup.html" class="btn btn-primary">Get Started</a>
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-kicker">Practical experience for learners across Python, JavaScript, SQL &amp; more</p>
+
+          <h1 id="hero-heading" class="hero-title">
+            Stop Just Watching Tutorials.
+            <span class="text-accent">Start Building Real Experience.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Pick the skill you’re learning—starting with Python and expanding across JavaScript,
+            SQL, and more—check off the exact concepts you’ve covered so far, and choose your career
+            direction. Experience Lab generates hands-on Projects, Simulations, Tasks, Quizzes, and
+            Games calibrated strictly to what you already know.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="signup.html" class="btn btn-primary btn-lg">
+              <span>Start Your Lab</span>
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
+              </svg>
+            </a>
+            <a href="#how-it-works" class="btn btn-outline btn-lg">See How It Works</a>
+          </div>
+
+          <div class="hero-proof">
+            <div class="proof-item">
+              <strong>Multiple Skills</strong>
+              <span>Python, JavaScript, SQL &amp; growing</span>
+            </div>
+            <div class="proof-divider" aria-hidden="true"></div>
+            <div class="proof-item">
+              <strong>5 Lab Modes</strong>
+              <span>Projects, Sims, Tasks, Quizzes &amp; Games</span>
+            </div>
+            <div class="proof-divider" aria-hidden="true"></div>
+            <div class="proof-item">
+              <strong>Career Tracks</strong>
+              <span>Backend, ML, Automation, Frontend</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual: Animated Mascot + Floating Interactive Preview Card -->
+        <div class="hero-visual">
+          <div class="mascot-stage" id="mascot-stage" aria-label="Animated Experience Lab mascot holding a glowing green code flask">
+            <svg
+              class="mascot-svg"
+              viewBox="0 0 320 310"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="Friendly coder robot mascot holding a glowing green code flask"
+            >
+              <defs>
+                <radialGradient id="flaskGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#4ADE80" stop-opacity="0.65" />
+                  <stop offset="100%" stop-color="#4ADE80" stop-opacity="0" />
+                </radialGradient>
+                <linearGradient id="bodyGrad" x1="160" y1="90" x2="160" y2="275" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#1E3A5F" />
+                  <stop offset="100%" stop-color="#0B192C" />
+                </linearGradient>
+                <linearGradient id="headGrad" x1="160" y1="55" x2="160" y2="155" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#162D4D" />
+                  <stop offset="100%" stop-color="#0B192C" />
+                </linearGradient>
+                <linearGradient id="liquidGrad" x1="238" y1="165" x2="238" y2="218" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#86EFAC" />
+                  <stop offset="55%" stop-color="#4ADE80" />
+                  <stop offset="100%" stop-color="#16A34A" />
+                </linearGradient>
+              </defs>
+
+              <ellipse class="mascot-shadow" cx="155" cy="288" rx="68" ry="12" fill="#0B192C" fill-opacity="0.14" />
+
+              <g class="mascot-body-group">
+                <!-- Antenna -->
+                <line x1="155" y1="36" x2="155" y2="58" stroke="#22C55E" stroke-width="4" stroke-linecap="round" />
+                <circle class="antenna-tip" cx="155" cy="30" r="7" fill="#4ADE80" />
+                <circle class="antenna-halo" cx="155" cy="30" r="13" fill="#4ADE80" fill-opacity="0.25" />
+
+                <!-- Left Arm -->
+                <g class="mascot-left-arm">
+                  <path
+                    d="M95 178C72 175 60 154 68 134"
+                    stroke="#0F2544"
+                    stroke-width="16"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M95 178C72 175 60 154 68 134"
+                    stroke="#2E4D78"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="67" cy="130" r="10" fill="#4ADE80" />
+                  <circle cx="67" cy="130" r="5" fill="#0B192C" />
+                </g>
+
+                <!-- Torso -->
+                <rect x="96" y="156" width="118" height="96" rx="28" fill="url(#bodyGrad)" stroke="#2E4D78" stroke-width="3" />
+
+                <!-- Chest Code Screen -->
+                <rect x="116" y="176" width="78" height="48" rx="12" fill="#071120" stroke="#4ADE80" stroke-opacity="0.45" stroke-width="2" />
+                <g class="chest-screen-lines">
+                  <rect x="126" y="187" width="28" height="4" rx="2" fill="#4ADE80" />
+                  <rect x="158" y="187" width="18" height="4" rx="2" fill="#93C5FD" />
+                  <rect x="126" y="197" width="44" height="4" rx="2" fill="#E2E8F0" fill-opacity="0.7" />
+                  <rect x="126" y="207" width="22" height="4" rx="2" fill="#4ADE80" fill-opacity="0.85" />
+                  <rect class="cursor-blink" x="152" y="206" width="6" height="6" rx="1" fill="#4ADE80" />
+                </g>
+
+                <!-- Thruster / Hover Base -->
+                <rect x="126" y="250" width="58" height="14" rx="7" fill="#0F2544" stroke="#4ADE80" stroke-width="2" />
+                <ellipse class="thruster-glow" cx="155" cy="268" rx="22" ry="6" fill="#4ADE80" fill-opacity="0.45" />
+
+                <!-- Head -->
+                <rect x="92" y="58" width="126" height="94" rx="30" fill="url(#headGrad)" stroke="#3B5D8F" stroke-width="3" />
+                <rect x="81" y="88" width="13" height="32" rx="6.5" fill="#22C55E" />
+                <rect x="216" y="88" width="13" height="32" rx="6.5" fill="#22C55E" />
+
+                <!-- Visor -->
+                <rect x="106" y="74" width="98" height="60" rx="20" fill="#071120" stroke="#4ADE80" stroke-opacity="0.35" stroke-width="2" />
+
+                <!-- Blinking Eyes -->
+                <g class="mascot-eyes">
+                  <rect class="eye-left" x="125" y="94" width="16" height="20" rx="8" fill="#4ADE80" />
+                  <rect class="eye-right" x="169" y="94" width="16" height="20" rx="8" fill="#4ADE80" />
+                  <circle cx="130" cy="99" r="3" fill="#FFFFFF" />
+                  <circle cx="174" cy="99" r="3" fill="#FFFFFF" />
+                </g>
+
+                <!-- Smile -->
+                <path
+                  class="mascot-smile"
+                  d="M144 120C149 125 161 125 166 120"
+                  stroke="#4ADE80"
+                  stroke-width="3.2"
+                  stroke-linecap="round"
+                />
+
+                <!-- Right Arm + Glowing Code Flask -->
+                <g class="mascot-right-arm">
+                  <path
+                    d="M214 182C236 184 246 196 240 206"
+                    stroke="#0F2544"
+                    stroke-width="16"
+                    stroke-linecap="round"
+                  />
+                  <path
+                    d="M214 182C236 184 246 196 240 206"
+                    stroke="#2E4D78"
+                    stroke-width="6"
+                    stroke-linecap="round"
+                  />
+
+                  <circle class="flask-aura" cx="242" cy="186" r="44" fill="url(#flaskGlow)" />
+
+                  <g class="code-flask">
+                    <path
+                      d="M234 140H250V156L268 196C271.5 203.8 265.8 213 257.2 213H226.8C218.2 213 212.5 203.8 216 196L234 156V140Z"
+                      fill="#071120"
+                      fill-opacity="0.72"
+                      stroke="#E2E8F0"
+                      stroke-width="2.5"
+                      stroke-linejoin="round"
+                    />
+                    <rect x="230" y="135" width="24" height="6" rx="3" fill="#E2E8F0" />
+                    <path
+                      d="M224 181H260L266.2 195.5C268.6 201 264.5 208 258.4 208H225.6C219.5 208 215.4 201 217.8 195.5L224 181Z"
+                      fill="url(#liquidGrad)"
+                    />
+                    <circle class="flask-bubble b1" cx="236" cy="196" r="3" fill="#ECFDF5" />
+                    <circle class="flask-bubble b2" cx="248" cy="190" r="2.2" fill="#ECFDF5" />
+                    <circle class="flask-bubble b3" cx="242" cy="172" r="2.5" fill="#4ADE80" />
+                  </g>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Floating Interactive Preview Card -->
+          <div class="hero-preview-card" aria-label="Sample Lab Configuration Preview">
+            <div class="preview-card-header">
+              <div class="preview-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="preview-status">Example: Python</span>
+            </div>
+
+            <div class="preview-flow">
+              <div class="preview-row">
+                <span class="preview-label">Topics Selected (e.g., Python)</span>
+                <div class="preview-chips">
+                  <span class="chip">Variables</span>
+                  <span class="chip">Strings</span>
+                  <span class="chip">Loops</span>
+                  <span class="chip">try/except</span>
+                </div>
+              </div>
+
+              <div class="preview-arrow" aria-hidden="true">↓</div>
+
+              <div class="preview-row preview-row-inline">
+                <span class="preview-label">Track</span>
+                <span class="track-pill">
+                  <span class="track-dot" aria-hidden="true"></span>
+                  Backend Development
+                </span>
+              </div>
+
+              <div class="preview-arrow" aria-hidden="true">↓</div>
+
+              <div class="preview-row">
+                <div class="preview-unlock-head">
+                  <span class="preview-label">Unlocked</span>
+                  <strong class="unlock-count">5 Experience Modes</strong>
+                </div>
+                <div class="preview-progress-bar" aria-hidden="true">
+                  <div class="preview-progress-fill"></div>
+                </div>
+                <div class="mode-mini-pills">
+                  <span>Projects</span>
+                  <span>Simulations</span>
+                  <span>Tasks</span>
+                  <span>Quizzes</span>
+                  <span>Games</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step "How It Works" Section -->
+    <section class="section how-it-works" id="how-it-works" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">How It Works</span>
+          <h2 id="how-heading" class="section-title">From Syntax to Real Experience in 3 Steps</h2>
+          <p class="section-subtitle">
+            Whether you’re starting with Python, JavaScript, SQL, or HTML/CSS, Experience Lab adapts
+            every challenge to the exact concepts you’ve already learned.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-number">01</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                </svg>
+              </div>
+            </div>
+            <h3>Input What You’ve Learned</h3>
+            <p>
+              Choose your skill (e.g., Python, JavaScript, or SQL) and check off the concepts you
+              know so far—such as variables, strings, loops, queries, or exception handling.
+            </p>
+            <div class="step-meta">Strictly scoped to your checklist</div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-number">02</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10" />
+                  <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+                </svg>
+              </div>
+            </div>
+            <h3>Pick Your Direction</h3>
+            <p>
+              Select the career path you’re aiming for: Backend Development, Machine Learning,
+              Automation, Frontend Engineering, or Data Analytics.
+            </p>
+            <div class="step-meta">Career-aligned problem framing</div>
+          </article>
+
+          <article class="step-card">
+            <div class="step-top">
+              <span class="step-number">03</span>
+              <div class="step-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+            </div>
+            <h3>Gain Real Experience</h3>
+            <p>
+              Unlock tailored Projects, workplace Simulations, quick Tasks, Quizzes, and coding
+              Games that turn syntax into real portfolio proof.
+            </p>
+            <div class="step-meta">Ship real artifacts, build confidence</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- The 5 Experience Modes Grid -->
+    <section class="section experience-modes" id="experience-modes" aria-labelledby="modes-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">5 Experience Modes</span>
+          <h2 id="modes-heading" class="section-title">Every Way Developers Actually Grow</h2>
+          <p class="section-subtitle">
+            Watching tutorials only teaches syntax. Practice across five complementary modes built
+            to develop debugging instincts, confidence, and portfolio proof.
+          </p>
+        </div>
+
+        <div class="modes-grid">
+          <article class="mode-card mode-featured">
+            <div class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" />
+              </svg>
+            </div>
+            <span class="mode-tag">Portfolio Proof</span>
+            <h3>Projects</h3>
+            <p>
+              Guided mini-builds—like log parsers, interactive UI widgets, or query reports—scoped
+              to your checked topics so you finish what you start.
+            </p>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="3" width="20" height="14" rx="2" />
+                <path d="M8 21h8M12 17v4" />
+              </svg>
+            </div>
+            <span class="mode-tag">Workplace Context</span>
+            <h3>Simulations</h3>
+            <p>
+              Step into realistic engineering tickets: triage broken scripts, handle edge-case user
+              input, and ship fixes like you’re on a real team.
+            </p>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4" />
+                <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+              </svg>
+            </div>
+            <span class="mode-tag">Daily Reps</span>
+            <h3>Tasks</h3>
+            <p>
+              Focused 10-minute implementation drills that reinforce one concept inside a real
+              industry scenario without overwhelming setup.
+            </p>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+            <span class="mode-tag">Concept Clarity</span>
+            <h3>Quizzes</h3>
+            <p>
+              Scenario-based code-reading checks that test why code behaves the way it does—not
+              memorized textbook trivia.
+            </p>
+          </article>
+
+          <article class="mode-card">
+            <div class="mode-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2" />
+                <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" />
+              </svg>
+            </div>
+            <span class="mode-tag">Speed &amp; Flow</span>
+            <h3>Games</h3>
+            <p>
+              Interactive bug-hunt sprints and logic puzzles that make debugging instincts feel
+              natural and keep momentum high.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Mini-Demo Strip -->
+    <section class="section demo-section" id="tracks" aria-labelledby="demo-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Interactive Preview</span>
+          <h2 id="demo-heading" class="section-title">Test the Experience Generator Live</h2>
+          <p class="section-subtitle">
+            Switch between sample skills (starting with Python, plus JavaScript and SQL), toggle the
+            topics you know, and pick a career track to see a tailored challenge update live.
+          </p>
+        </div>
+
+        <div class="demo-panel" id="interactive-demo">
+          <div class="demo-controls">
+            <div class="control-group">
+              <span class="control-label">1. Sample Skill (More Coming Soon)</span>
+              <div class="skill-toggles" role="tablist" aria-label="Programming skills">
+                <button
+                  type="button"
+                  class="skill-btn is-selected"
+                  data-skill="python"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Python
+                </button>
+                <button
+                  type="button"
+                  class="skill-btn"
+                  data-skill="javascript"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  JavaScript
+                </button>
+                <button
+                  type="button"
+                  class="skill-btn"
+                  data-skill="sql"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  SQL
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">2. Select Concepts You Know</span>
+              <div class="topic-toggles" role="group" aria-label="Skill topics">
+                <button type="button" class="topic-btn is-selected" data-topic="variables" aria-pressed="true">
+                  <span class="check-mark" aria-hidden="true">✓</span> Variables
+                </button>
+                <button type="button" class="topic-btn is-selected" data-topic="strings" aria-pressed="true">
+                  <span class="check-mark" aria-hidden="true">✓</span> Strings
+                </button>
+                <button type="button" class="topic-btn" data-topic="loops" aria-pressed="false">
+                  <span class="check-mark" aria-hidden="true">✓</span> Loops
+                </button>
+                <button type="button" class="topic-btn is-selected" data-topic="exceptions" aria-pressed="true">
+                  <span class="check-mark" aria-hidden="true">✓</span> Exception Handling
+                </button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">3. Choose Your Career Track</span>
+              <div class="track-toggles" role="tablist" aria-label="Career tracks">
+                <button
+                  type="button"
+                  class="track-btn is-selected"
+                  data-track="backend"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Backend Development
+                </button>
+                <button
+                  type="button"
+                  class="track-btn"
+                  data-track="ml"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Machine Learning
+                </button>
+                <button
+                  type="button"
+                  class="track-btn"
+                  data-track="automation"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  Automation
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-output" aria-live="polite">
+            <div class="demo-output-header">
+              <div class="demo-badges">
+                <span class="demo-mode-badge" id="demo-mode">Simulation</span>
+                <span class="demo-track-badge" id="demo-track-label">Python · Backend Track</span>
+              </div>
+              <span class="demo-level" id="demo-level">Uses: Variables, Strings, Exception Handling</span>
+            </div>
+
+            <h3 class="demo-task-title" id="demo-title">
+              Sanitize &amp; Validate Incoming API Username Payloads
+            </h3>
+            <p class="demo-task-desc" id="demo-desc">
+              A client signup endpoint is receiving messy whitespace and unexpected non-string types.
+              Clean the input string and raise a friendly validation message without crashing the
+              server.
+            </p>
+
+            <pre class="demo-code"><code id="demo-code">def clean_username(raw_input):
+    try:
+        username = raw_input.strip().lower()
+        if not username:
+            raise ValueError("Username cannot be empty")
+        return username
+    except AttributeError:
+        return "Invalid input: expected text"</code></pre>
+
+            <div class="demo-output-footer">
+              <span class="demo-hint" id="demo-hint">
+                Zero unlearned concepts required — ready to run in your lab.
+              </span>
+              <a href="signup.html" class="btn btn-primary btn-sm">Launch This in Lab →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Banner -->
+    <section class="section cta-banner-section" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-banner">
+          <div class="cta-banner-content">
+            <span class="cta-eyebrow">Ready to Build?</span>
+            <h2 id="cta-heading">Turn Your Coding Lessons Into Real Portfolio Experience</h2>
+            <p>
+              Create your free Experience Lab account, select the skill and topics you already know,
+              and start shipping work tailored to your path.
+            </p>
+          </div>
+          <div class="cta-banner-actions">
+            <a href="signup.html" class="btn btn-primary btn-lg">Create Free Account</a>
+            <a href="login.html" class="btn btn-outline-light btn-lg">Log In</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="brand" aria-label="Experience Lab Home">
+          <span class="brand-wordmark-wrap">
+            <img
+              src="assets/Logo/ExperienceLab.png"
+              alt="Experience Lab"
+              class="brand-logo-img"
+            />
+          </span>
+        </a>
+        <p class="footer-tagline">
+          Bridging the gap between learning coding syntax and real-world engineering experience.
+        </p>
+      </div>
+
+      <div class="footer-links-grid">
+        <div class="footer-col">
+          <h4>Platform</h4>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#experience-modes">Experience Modes</a>
+          <a href="#tracks">Interactive Demo</a>
+        </div>
+        <div class="footer-col">
+          <h4>Tracks</h4>
+          <a href="#tracks">Backend Development</a>
+          <a href="#tracks">Machine Learning</a>
+          <a href="#tracks">Automation</a>
+        </div>
+        <div class="footer-col">
+          <h4>Account</h4>
+          <a href="signup.html">Get Started</a>
+          <a href="login.html">Log In</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footer-year">2026</span> Experience Lab. Built for hands-on learners.</p>
+    </div>
+  </footer>
+
+  <script src="js/scripts.js"></script>
+</body>
+</html>
