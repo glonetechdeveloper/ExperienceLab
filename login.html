@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Log in to Experience Lab to continue building real-world projects, simulations, tasks, quizzes, and games."
+  />
+  <title>Log In — Experience Lab</title>
+  <link rel="icon" type="image/png" href="assets/Logo/ExperienceLab.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/login.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('experiencelab-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="auth-backdrop-shapes" aria-hidden="true">
+    <span class="shape shape-ring-1"></span>
+    <span class="shape shape-ring-2"></span>
+  </div>
+
+  <header class="auth-header">
+    <div class="auth-header-inner">
+      <a href="index.html" class="brand" aria-label="Experience Lab Home">
+        <span class="brand-wordmark-wrap">
+          <img
+            src="assets/Logo/ExperienceLab.png"
+            alt="Experience Lab"
+            class="brand-logo-img"
+          />
+        </span>
+      </a>
+
+      <div class="auth-header-actions">
+        <button
+          type="button"
+          class="theme-toggle"
+          id="theme-toggle"
+          aria-label="Switch to dark mode"
+          title="Switch theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="index.html" class="back-link">← Home</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <section class="auth-card" aria-labelledby="login-heading">
+      <div class="auth-card-head">
+        <h1 id="login-heading">Welcome back</h1>
+        <p>Log in to continue your Experience Lab track.</p>
+      </div>
+
+      <form id="login-form" class="auth-form" novalidate>
+        <div class="form-field">
+          <label for="email">Email address</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+            required
+          />
+        </div>
+
+        <div class="form-field">
+          <div class="label-row">
+            <label for="password">Password</label>
+          </div>
+          <div class="password-wrap">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            />
+            <button
+              type="button"
+              class="toggle-password"
+              id="toggle-password"
+              aria-label="Show password"
+              aria-pressed="false"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div class="form-feedback" id="form-feedback" role="alert" aria-live="polite"></div>
+
+        <button type="submit" class="btn btn-primary btn-full">Log In</button>
+      </form>
+
+      <div class="auth-card-footer">
+        <p>New to Experience Lab? <a href="signup.html">Create a free account</a></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/login.js"></script>
+</body>
+</html>
