@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Select your skill and check off the exact concepts you have learned so Experience Lab only gives you challenges within your knowledge boundary."
+  />
+  <title>Skill &amp; Topic Setup — Experience Lab</title>
+  <link rel="icon" type="image/png" href="assets/Logo/ExperienceLab.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/skill-input.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('experiencelab-theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
+        if (localStorage.getItem('experiencelab-sidebar-collapsed') === 'true') {
+          document.documentElement.classList.add('sidebar-collapsed-init');
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" aria-label="App Sidebar Navigation">
+      <div class="sidebar-header">
+        <a href="index.html" class="brand" aria-label="Experience Lab Home">
+          <span class="brand-wordmark-wrap">
+            <img src="assets/Logo/ExperienceLab.png" alt="Experience Lab" class="brand-logo-img" />
+          </span>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+        </button>
+        <button type="button" class="sidebar-close-btn" id="sidebar-close-btn" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <span class="nav-group-label">Overview</span>
+          <a href="dashboard.html" class="sidebar-link" title="Dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1" /><rect x="14" y="3" width="7" height="5" rx="1" /><rect x="14" y="12" width="7" height="9" rx="1" /><rect x="3" y="16" width="7" height="5" rx="1" /></svg><span class="nav-label">Dashboard</span></a>
+          <a href="experience-hub.html" class="sidebar-link" title="Experience Hub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2" /><polyline points="2 17 12 22 22 17" /><polyline points="2 12 12 17 22 12" /></svg><span class="nav-label">Experience Hub</span></a>
+          <a href="activity-workspace.html" class="sidebar-link" title="Lab Bench"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg><span class="nav-label">Lab Bench</span></a>
+          <a href="progress.html" class="sidebar-link" title="Portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z" /></svg><span class="nav-label">Portfolio</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">Experience Modes</span>
+          <a href="projects.html" class="sidebar-link" title="Projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 01-2 2H4a2 2 0 01-2-2V5a2 2 0 012-2h5l2 3h9a2 2 0 012 2z" /></svg><span class="nav-label">Projects</span></a>
+          <a href="simulations.html" class="sidebar-link" title="Simulations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" /><path d="M8 21h8M12 17v4" /></svg><span class="nav-label">Simulations</span></a>
+          <a href="tasks.html" class="sidebar-link" title="Tasks"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4" /><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" /></svg><span class="nav-label">Tasks</span></a>
+          <a href="quizzes.html" class="sidebar-link" title="Quizzes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></svg><span class="nav-label">Quizzes</span></a>
+          <a href="games.html" class="sidebar-link" title="Games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2" /><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" /></svg><span class="nav-label">Games</span></a>
+        </div>
+        <div class="nav-group">
+          <span class="nav-group-label">Setup</span>
+          <a href="skill-input.html" class="sidebar-link is-active" title="Update Topics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14" /></svg><span class="nav-label">Update Topics</span></a>
+          <a href="settings.html" class="sidebar-link" title="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" /></svg><span class="nav-label">Settings</span></a>
+        </div>
+      </nav>
+    </aside>
+
+    <div class="app-main-wrap">
+      <header class="app-header">
+        <div class="header-inner">
+          <a href="index.html" class="brand mobile-brand" aria-label="Experience Lab Home">
+            <span class="brand-wordmark-wrap">
+              <img src="assets/Logo/ExperienceLab.png" alt="Experience Lab" class="brand-logo-img" />
+            </span>
+          </a>
+
+          <div class="step-indicator" aria-label="Onboarding progress">
+            <span class="step-pill is-active">1. Skills &amp; Topics</span>
+            <span class="step-sep" aria-hidden="true">→</span>
+            <a href="choose-direction.html" class="step-pill">2. Career Direction</a>
+          </div>
+
+          <div class="header-actions" style="display:flex;align-items:center;gap:10px;">
+            <a href="dashboard.html" class="text-btn" style="text-decoration:none;">← Back to Dashboard</a>
+            <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
+              <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" /></svg>
+              <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+            </button>
+            <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="app-sidebar" style="display:none;flex-direction:column;justify-content:center;gap:5px;width:38px;height:38px;padding:8px;border-radius:8px;border:1px solid var(--border-subtle);background-color:var(--bg-card);cursor:pointer;">
+              <span style="display:block;height:2px;width:100%;background-color:var(--text-primary);border-radius:2px;"></span>
+              <span style="display:block;height:2px;width:100%;background-color:var(--text-primary);border-radius:2px;"></span>
+              <span style="display:block;height:2px;width:100%;background-color:var(--text-primary);border-radius:2px;"></span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+  <main class="onboarding-main">
+    <div class="container onboarding-container">
+      <div class="page-intro">
+        <span class="eyebrow">Step 1 of 2 · Knowledge Boundary</span>
+        <h1>What have you learned so far?</h1>
+        <p>
+          Pick your active skill and check off only the concepts you’re comfortable with. We’ll
+          never throw unlearned syntax at you.
+        </p>
+      </div>
+
+      <!-- Skill Selector -->
+      <section class="panel" aria-labelledby="skill-section-title">
+        <div class="panel-head">
+          <h2 id="skill-section-title">1. Choose Your Skill</h2>
+          <span class="panel-note">More languages &amp; stacks are on the way</span>
+        </div>
+
+        <div class="skills-grid" role="radiogroup" aria-label="Available skills">
+          <button
+            type="button"
+            class="skill-card is-active"
+            data-skill="python"
+            role="radio"
+            aria-checked="true"
+          >
+            <div class="skill-card-top">
+              <span class="skill-name">Python</span>
+              <span class="skill-badge badge-active">Active</span>
+            </div>
+            <p class="skill-desc">Core syntax, scripting, backend logic, data &amp; automation.</p>
+          </button>
+
+          <button
+            type="button"
+            class="skill-card is-disabled"
+            data-skill="javascript"
+            disabled
+            aria-disabled="true"
+          >
+            <div class="skill-card-top">
+              <span class="skill-name">JavaScript</span>
+              <span class="skill-badge badge-soon">Coming Soon</span>
+            </div>
+            <p class="skill-desc">DOM manipulation, async flows, and web interactivity.</p>
+          </button>
+
+          <button
+            type="button"
+            class="skill-card is-disabled"
+            data-skill="sql"
+            disabled
+            aria-disabled="true"
+          >
+            <div class="skill-card-top">
+              <span class="skill-name">SQL</span>
+              <span class="skill-badge badge-soon">Coming Soon</span>
+            </div>
+            <p class="skill-desc">Relational queries, filtering, joins, and reporting.</p>
+          </button>
+
+          <button
+            type="button"
+            class="skill-card is-disabled"
+            data-skill="html-css"
+            disabled
+            aria-disabled="true"
+          >
+            <div class="skill-card-top">
+              <span class="skill-name">HTML &amp; CSS</span>
+              <span class="skill-badge badge-soon">Coming Soon</span>
+            </div>
+            <p class="skill-desc">Semantic layouts, responsive grids, and UI components.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- Structured Topic Checklist -->
+      <section class="panel" aria-labelledby="topics-section-title">
+        <div class="panel-head">
+          <div>
+            <h2 id="topics-section-title">2. Check Off Python Concepts You Know</h2>
+            <p class="panel-sub">Select at least one concept to calibrate your lab.</p>
+          </div>
+
+          <div class="topic-quick-actions">
+            <button type="button" class="text-btn" id="select-basics-btn">Starter Basics</button>
+            <button type="button" class="text-btn" id="select-all-btn">Select All</button>
+            <button type="button" class="text-btn" id="clear-all-btn">Clear</button>
+          </div>
+        </div>
+
+        <div class="topic-groups">
+          <!-- Foundations -->
+          <div class="topic-group">
+            <h3 class="group-title">Foundations</h3>
+            <div class="topic-grid">
+              <label class="topic-chip">
+                <input type="checkbox" name="topic" value="variables" checked />
+                <span class="topic-box">
+                  <span class="topic-check" aria-hidden="true">✓</span>
+                  <span class="topic-text">
+                    <strong>Variables</strong>
+                    <small>Assigning &amp; updating values</small>
+                  </span>
+                </span>
+              </label>
+
+              <label class="topic-chip">
+                <input type="checkbox" name="topic" value="data-types" checked />
+                <span class="topic-box">
+                  <span class="topic-check" aria-hidden="true">✓</span>
+                  <span class="topic-text">
+                    <strong>Data Types</strong>
+                    <small>int, float, bool, None</small>
+                  </span>
+                </span>
+              </label>
+
+              <label class="topic-chip">
+                <input type="checkbox" name="topic" value="strings" checked />
+                <span class="topic-box">
+                  <span class="topic-check" aria-hidden="true">✓</span>
+                  <span class="topic-text">
+                    <strong>Strings</strong>
+                    <small>Slicing, formatting, methods</small>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Control Flow & Structure -->
+          <div class="topic-group">
+            <h3 class="group-title">Control Flow &amp; Structure</h3>
+            <div class="topic-grid">
+              <label class="topic-chip">
+                <input type="checkbox" name="topic" value="conditionals" />
+                <span class="topic-box">
+                  <span class="topic-check" aria-hidden="true">✓</span>
+                  <span class="topic-text">
+                    <strong>Conditionals</strong>
+                    <small>if / elif / else logic</small>
+                  </span>
+                </span>
+              </label>
+
+              <label class="topic-chip">
+                <input type="checkbox" name="topic" value="loops" />
+                <span class="topic-box">
+                  <span class="topic-check" aria-hidden="true">✓</span>
+                  <span class="topic-text">
+                    <strong>Loops</strong>
+                    <small>for &amp; while iteration</small>
+                  </span>
+                </span>
+              </label>
+
+              <label class="topic-chip">
+                <input type="checkbox" name="topic" value="functions" />
+                <span class="topic-box">
+                  <span class="topic-check" aria-hidden="true">✓</span>
+                  <span class="topic-text">
+                    <strong>Functions</strong>
+                    <small>Parameters &amp; return values</small>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Collections & Safety -->
+          <div class="topic-group">
+            <h3 class="group-title">Collections &amp; Error Safety</h3>
+            <div class="topic-grid">
+              <label class="topic-chip">
+                <input type="checkbox" name="topic" value="lists-dicts" />
+                <span class="topic-box">
+                  <span class="topic-check" aria-hidden="true">✓</span>
+                  <span class="topic-text">
+                    <strong>Lists &amp; Dicts</strong>
+                    <small>Indexed &amp; key-value data</small>
+                  </span>
+                </span>
+              </label>
+
+              <label class="topic-chip">
+                <input type="checkbox" name="topic" value="exceptions" />
+                <span class="topic-box">
+                  <span class="topic-check" aria-hidden="true">✓</span>
+                  <span class="topic-text">
+                    <strong>Exception Handling</strong>
+                    <small>try / except / raise</small>
+                  </span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel-footer">
+          <div class="selection-summary">
+            <strong id="selected-count">3 concepts selected</strong>
+            <span id="selected-preview">Variables, Data Types, Strings</span>
+          </div>
+
+          <div class="footer-cta-wrap">
+            <span class="inline-error" id="topic-error" role="alert"></span>
+            <button type="button" class="btn btn-primary" id="continue-btn">
+              Continue to Career Direction →
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+    </div>
+  </div>
+  <script src="js/sidebar.js"></script>
+  <script src="js/skill-input.js"></script>
+</body>
+</html>
